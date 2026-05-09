@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karaoke-style Vietnamese conversation learning app for Korean beginners.">
+  <title>베트남어 카라오케 회화</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Vietnamese Karaoke</p>
+        <h1>베트남어 회화 반복 학습</h1>
+      </div>
+      <button class="icon-button" id="themeButton" type="button" aria-label="화면 밝기 전환" title="화면 밝기 전환">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </header>
+
+    <nav class="tabs" aria-label="학습 모드">
+      <button class="tab is-active" type="button" data-tab="learn">학습</button>
+      <button class="tab" type="button" data-tab="quiz">퀴즈</button>
+      <button class="tab" type="button" data-tab="vocab">단어장</button>
+    </nav>
+
+    <main>
+      <section class="panel is-active" id="learnPanel" data-panel="learn">
+        <div class="hero-player">
+          <div class="status-row">
+            <span id="progressLabel">1 / 20</span>
+            <span id="audioStatus">음원 대기</span>
+          </div>
+
+          <div class="karaoke-card" id="karaokeCard">
+            <p class="pronunciation" id="sentencePronunciation">씬 짜오</p>
+            <div class="sentence-line" id="sentenceLine" aria-live="polite"></div>
+            <p class="translation" id="translationLine">안녕하세요</p>
+            <div class="karaoke-progress" aria-hidden="true">
+              <span id="karaokeProgress"></span>
+            </div>
+          </div>
+
+          <div class="controls" aria-label="재생 컨트롤">
+            <button class="control-button" id="prevButton" type="button" aria-label="이전 문장">‹</button>
+            <button class="control-button primary" id="playButton" type="button">재생</button>
+            <button class="control-button" id="repeatButton" type="button" aria-label="반복">↻</button>
+            <button class="control-button" id="nextButton" type="button" aria-label="다음 문장">›</button>
+          </div>
+
+          <div class="toggle-row">
+            <label class="switch">
+              <input type="checkbox" id="translationToggle" checked>
+              <span></span>
+              한국어 뜻
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="autoPlayToggle" checked>
+              <span></span>
+              자동 다음 문장
+            </label>
+          </div>
+        </div>
+
+        <section class="lesson-list" aria-label="문장 목록">
+          <div class="section-title">
+            <h2>오늘의 20문장</h2>
+            <p>단어를 눌러 뜻과 발음을 확인하세요.</p>
+          </div>
+          <div id="sentenceList"></div>
+        </section>
+      </section>
+
+      <section class="panel" id="quizPanel" data-panel="quiz">
+        <div class="quiz-header">
+          <div>
+            <p class="eyebrow">Quiz Mode</p>
+            <h2>의미와 듣기 퀴즈</h2>
+          </div>
+          <div class="score-box">
+            <span>점수</span>
+            <strong id="scoreLabel">0</strong>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-type" id="quizType">의미 퀴즈</div>
+          <h3 id="quizQuestion">Xin chào</h3>
+          <p id="quizHint">알맞은 한국어 뜻을 고르세요.</p>
+          <div class="quiz-actions">
+            <button class="small-button" id="playQuizAudio" type="button">듣기</button>
+            <button class="small-button" id="newQuizButton" type="button">새 문제</button>
+          </div>
+          <div class="answer-grid" id="answerGrid"></div>
+          <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="panel" id="vocabPanel" data-panel="vocab">
+        <div class="section-title">
+          <h2>저장한 단어</h2>
+          <p>학습 중 눌렀던 단어를 다시 볼 수 있습니다.</p>
+        </div>
+        <div class="vocab-toolbar">
+          <span id="vocabCount">0개 저장됨</span>
+          <button class="small-button danger" id="clearVocabButton" type="button">전체 삭제</button>
+        </div>
+        <div class="vocab-list" id="vocabList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="word-sheet" id="wordSheet" aria-hidden="true">
+    <div class="word-backdrop" id="wordBackdrop"></div>
+    <section class="word-panel" role="dialog" aria-modal="true" aria-labelledby="wordTitle">
+      <button class="close-button" id="closeWordSheet" type="button" aria-label="닫기">×</button>
+      <p class="eyebrow">Word Detail</p>
+      <h2 id="wordTitle">Xin</h2>
+      <dl>
+        <div>
+          <dt>뜻</dt>
+          <dd id="wordMeaning">안녕하세요</dd>
+        </div>
+        <div>
+          <dt>발음</dt>
+          <dd id="wordPronunciation">씬</dd>
+        </div>
+      </dl>
+      <p class="missing-audio" id="wordAudioStatus">원어민 음원 필요</p>
+      <div class="word-actions">
+        <button class="small-button" id="replayWordButton" type="button">단어 음원</button>
+        <button class="small-button accent" id="saveWordButton" type="button">단어장 저장</button>
+      </div>
+    </section>
+  </div>
+
+  <audio id="sentenceAudio" preload="metadata"></audio>
+  <audio id="wordAudio" preload="metadata"></audio>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
